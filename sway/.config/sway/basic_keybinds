@@ -1,0 +1,56 @@
+# floating window control rules
+# -----------------------------
+#
+# drag floating windows by holding down $mod and left mouse button.
+# resize them with right mouse button + $mod.
+# despite the name, also works for non-floating windows.
+
+# start a terminal. you can change the terminal in variables file.
+bindsym $mod+return exec $term
+
+# kill focused window.
+bindsym $mod+q kill
+
+# start your launcher.
+bindsym $mod+d exec $menu
+
+# take screenshot.
+bindsym $mod+Shift+s exec grim -g "$(slurp)" - | swappy -f -
+
+# (reload)
+bindsym $mod+Shift+c reload
+
+# change normal to inverse to use left mouse button for resizing and
+# right mouse button for dragging.
+floating_modifier $mod normal
+
+# reload the configuration file.
+bindsym $mod+c reload
+
+# exit sway (logs you out of your wayland session).
+bindsym $mod+Shift+x exec swaymsg exit
+
+
+
+# volume/bright control for laptops
+# mute (f1)
+bindsym XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
+
+# - (f2)
+bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
+
+# + (f3)
+bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
+
+# bright - (f11)
+bindsym XF86MonBrightnessDown exec brightnessctl set 10%-
+
+# bright + (f12)
+bindsym XF86MonBrightnessUp exec brightnessctl set +10%
+
+
+
+# programs
+bindsym $mod+z firefox-esr
+bindsym $mod+x exec emacs 
+bindsym $mod+g exec kitty --class yazi-tui -e yazi

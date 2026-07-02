@@ -1,0 +1,8 @@
+# Ignorar caches locais e dados privados do Doom Emacs
+**/doom/.local/
+**.local/
+
+# Arquivos temporários
+*.log
+*~
+\#*\#

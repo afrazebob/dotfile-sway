@@ -1,0 +1,17 @@
+[opener]
+open_image = [
+	{ run = 'imv-wayland "$@"', detach = true, block = false }
+]
+open_pdf = [
+	{ run = 'zathura "$@"', detach = true, block = false }
+]
+open_video = [
+	{ run = 'mpv "$@"', detach = true, block = false }
+]
+
+[open]
+rules = [
+	{ mime = "image/*", use = "open_image" },
+	{ mime = "application/pdf", use = "open_pdf" },
+	{ mime = "video/*", use = "open_video" }
+]
